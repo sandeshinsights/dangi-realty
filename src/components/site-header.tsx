@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { agents } from "@/data/agents";
 import { SITE_NAME } from "@/lib/site";
+
+const agent = agents[0];
 
 const nav = [
   { href: "/listings", label: "Listings" },
@@ -43,10 +46,10 @@ export function SiteHeader() {
             );
           })}
           <a
-            href="tel:781-820-3120"
+            href={`tel:${agent.phone}`}
             className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brass-deep"
           >
-            781-820-3120
+            {agent.phone}
           </a>
         </nav>
 
@@ -79,8 +82,8 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a href="tel:781-820-3120" className="block py-2.5 text-sm font-medium text-brass">
-            Call 781-820-3120
+          <a href={`tel:${agent.phone}`} className="block py-2.5 text-sm font-medium text-brass">
+            Call {agent.phone}
           </a>
         </nav>
       )}

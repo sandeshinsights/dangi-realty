@@ -25,7 +25,7 @@ Next.js 16 (App Router, TypeScript, Turbopack) + Tailwind CSS v4. Next.js bundle
 
 - `src/lib/types.ts` — `Listing` and `Agent` interfaces. Listing `status` is `"for-sale" | "for-rent" | "sold"`; for rentals `price` means monthly rent.
 - `src/data/listings.ts` — all listings **(currently placeholder/sample data — real listings will replace them incrementally)** plus derived exports (`currentListings`, `soldListings`, `featuredListings`) and lookups. Adding/editing a listing here automatically updates the home page, listings page, detail pages, and sitemap.
-- `src/data/agents.ts` — agent records. Contact info (781-820-3120, kailas@dangirealtygroup.com) is real; the bio is placeholder copy.
+- `src/data/agents.ts` — agent records. Contact info (617-249-6653, dangireal@gmail.com) is real and owner-provided; the bio is placeholder copy. The header and footer read phone/email from here, so this file is the single source of truth for contact details.
 - `src/lib/site.ts` — site name, description, and `SITE_URL` (update when production domain is decided; feeds `metadataBase`, sitemap, robots).
 - `src/lib/format.ts` — price/date/address/status formatting helpers.
 

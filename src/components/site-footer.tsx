@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { agents } from "@/data/agents";
 import { SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
+  const agent = agents[0];
+
   return (
     <footer className="mt-auto bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
@@ -32,11 +35,11 @@ export function SiteFooter() {
           </p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href="tel:781-820-3120" className="hover:text-brass">781-820-3120</a>
+              <a href={`tel:${agent.phone}`} className="hover:text-brass">{agent.phone}</a>
             </li>
             <li>
-              <a href="mailto:kailas@dangirealtygroup.com" className="hover:text-brass">
-                kailas@dangirealtygroup.com
+              <a href={`mailto:${agent.email}`} className="hover:text-brass">
+                {agent.email}
               </a>
             </li>
             <li className="text-white/70">Everett &amp; Malden, Massachusetts</li>
