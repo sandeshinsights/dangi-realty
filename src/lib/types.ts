@@ -44,5 +44,43 @@ export interface Agent {
   phone: string;
   email: string;
   bio: string;
+  /** Longer, first-person story for the About page. One paragraph per entry. */
+  story?: string[];
   areasServed: string[];
+  /**
+   * Path to a headshot in /public, e.g. "/kailas-dangi.jpg". When unset the UI
+   * falls back to an initials monogram — never substitute a stock photo of a
+   * person for a real agent.
+   */
+  photo?: string;
+  /**
+   * Trade designation, e.g. "REALTOR®". Only set this once membership is
+   * confirmed — REALTOR® is a National Association of REALTORS® trademark and
+   * only members may use it. Leave undefined to fall back to `title`.
+   */
+  designation?: string;
+  /** Massachusetts salesperson/broker license number, shown in the footer. */
+  licenseNumber?: string;
+  /** Languages spoken with clients, e.g. ["English", "Nepali"]. */
+  languages?: string[];
+}
+
+export interface Testimonial {
+  id: string;
+  /** Client's name or initials, exactly as they gave permission to publish. */
+  author: string;
+  /** e.g. "Buyer, Everett" or "Seller, Malden". */
+  context?: string;
+  quote: string;
+  /** ISO date of the transaction or review. */
+  date?: string;
+}
+
+export interface Community {
+  slug: string;
+  name: string;
+  /** Short description of the town/city. Keep to verifiable, general facts. */
+  description: string;
+  /** Highlights a buyer would care about — transit, character, housing stock. */
+  highlights: string[];
 }

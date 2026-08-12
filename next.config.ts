@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // The site moved from an agency structure to a personal-brand structure.
+      { source: "/agents", destination: "/about", permanent: true },
+      { source: "/agents/:path*", destination: "/about", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

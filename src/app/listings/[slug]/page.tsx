@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AgentCard } from "@/components/agent-card";
+import { AgentContactCard } from "@/components/agent-contact-card";
 import { getAgent } from "@/data/agents";
 import { getListing, listings } from "@/data/listings";
 import { formatPrice, formatSoldDate, shortAddress, statusLabel } from "@/lib/format";
@@ -47,10 +47,10 @@ export default async function ListingDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <Link
-        href={sold ? "/listings?status=sold" : "/listings"}
+        href={sold ? "/sold" : "/listings"}
         className="text-sm font-medium text-brass hover:text-brass-deep"
       >
-        ← Back to listings
+        {sold ? "← Back to sold properties" : "← Back to listings"}
       </Link>
 
       {/* Photos */}
@@ -130,7 +130,7 @@ export default async function ListingDetailPage({
           <p className="mb-3 text-sm font-medium uppercase tracking-wider text-muted">
             {sold ? "Listed by" : "Ask about this home"}
           </p>
-          {agent && <AgentCard agent={agent} />}
+          {agent && <AgentContactCard agent={agent} />}
         </aside>
       </div>
     </div>

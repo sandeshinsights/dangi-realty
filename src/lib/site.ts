@@ -1,9 +1,24 @@
 // Central site config — update SITE_URL when the production domain is decided.
 export const SITE_URL = "https://www.dangirealtygroup.com";
 
-export const SITE_NAME = "Dangi Realty";
+/**
+ * This is a personal-brand site: the agent is the brand, and Dangi Realty is
+ * shown as the brokerage affiliation (required on real-estate advertising).
+ */
+export const SITE_NAME = "Kailas Dangi";
 
-export const SITE_TAGLINE = "Homes across Greater Boston";
+export const BROKERAGE_NAME = "Dangi Realty";
+
+export const BROKERAGE_URL = "https://www.dangirealtygroup.com/";
+
+export const SITE_TAGLINE = "Massachusetts Real Estate";
+
+export const SITE_HEADLINE =
+  "Your trusted guide to buying & selling real estate.";
 
 export const SITE_DESCRIPTION =
-  "Dangi Realty helps buyers, sellers, and renters across Everett, Malden, and the Greater Boston area find their next home.";
+  "Kailas Dangi is a Massachusetts real estate agent helping buyers, sellers, and investors across Everett, Malden, and the Greater Boston area.";
+
+/** Shown in the footer. Massachusetts requires brokerage attribution on ads. */
+export const FAIR_HOUSING_NOTICE =
+  "All real estate advertised herein is subject to the federal Fair Housing Act and Massachusetts fair housing law, which make it illegal to advertise any preference, limitation, or discrimination.";
