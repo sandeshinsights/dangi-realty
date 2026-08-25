@@ -8,7 +8,12 @@ import { communities } from "@/data/communities";
 import { primaryAgent } from "@/data/agents";
 import { featuredListings, soldListings } from "@/data/listings";
 import { testimonials } from "@/data/testimonials";
-import { BROKERAGE_NAME, SITE_HEADLINE, SITE_TAGLINE } from "@/lib/site";
+import {
+  BROKERAGE_NAME,
+  SERVICE_AREA_SHORT,
+  SITE_HEADLINE,
+  SITE_TAGLINE,
+} from "@/lib/site";
 
 const services = [
   {
@@ -27,7 +32,7 @@ const services = [
     href: "/listings?status=for-rent",
     label: "Rent",
     title: "Renting",
-    copy: "Apartments and units across Everett, Malden, and the surrounding communities.",
+    copy: "Apartments and units across Everett, Malden, Revere, and the surrounding communities.",
   },
 ];
 
@@ -60,8 +65,8 @@ export default function HomePage() {
             </p>
             <p className="mt-5 max-w-xl leading-relaxed text-white/70">
               Helping you buy, sell, and invest in Massachusetts real estate —
-              with local knowledge of Everett, Malden, and Greater Boston, and
-              straight answers at every step.
+              with local knowledge of Everett, Malden, and Revere, clients all
+              over the state, and straight answers at every step.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -125,7 +130,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 text-sm sm:grid-cols-3 sm:px-6">
           <p className="text-ink-soft">
             <span className="font-medium">Serving </span>
-            {agent.areasServed.slice(0, 4).join(" · ")}
+            {SERVICE_AREA_SHORT}
           </p>
           {agent.languages && (
             <p className="text-ink-soft sm:text-center">
@@ -177,7 +182,7 @@ export default function HomePage() {
               About me
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
-              A local agent in your corner
+              A local professional in your corner
             </h2>
             {(agent.story ?? [agent.bio]).slice(0, 2).map((paragraph) => (
               <p key={paragraph} className="mt-4 max-w-2xl leading-relaxed text-ink-soft">

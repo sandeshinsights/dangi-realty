@@ -7,6 +7,7 @@ const usd = new Intl.NumberFormat("en-US", {
 });
 
 export function formatPrice(listing: Pick<Listing, "price" | "status">): string {
+  if (listing.price === undefined) return "Price upon request";
   const base = usd.format(listing.price);
   return listing.status === "for-rent" ? `${base}/mo` : base;
 }
@@ -25,6 +26,8 @@ export function shortAddress(listing: Listing): string {
 
 export function statusLabel(status: Listing["status"]): string {
   switch (status) {
+    case "coming-soon":
+      return "Coming Soon";
     case "for-sale":
       return "For Sale";
     case "for-rent":

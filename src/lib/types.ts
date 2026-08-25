@@ -1,4 +1,4 @@
-export type ListingStatus = "for-sale" | "for-rent" | "sold";
+export type ListingStatus = "coming-soon" | "for-sale" | "for-rent" | "sold";
 
 export type PropertyType =
   | "Single Family"
@@ -17,21 +17,35 @@ export interface Listing {
     state: string;
     zip: string;
   };
-  /** Sale price, or monthly rent when status is "for-rent". */
-  price: number;
+  /**
+   * Sale price, or monthly rent when status is "for-rent". Leave undefined
+   * when no price has been set yet (a "coming-soon" listing) — the UI shows
+   * "Price upon request" rather than inventing a number.
+   */
+  price?: number;
   beds: number;
   baths: number;
-  sqft: number;
+  /** Living area. Leave undefined when it isn't known — the UI omits it. */
+  sqft?: number;
   propertyType: PropertyType;
   yearBuilt?: number;
   /** ISO date, only for sold listings. */
   soldDate?: string;
   description: string;
   features: string[];
-  /** Main photo URL. */
-  image: string;
+  /**
+   * Main photo URL. Leave undefined until real photos exist — the UI renders a
+   * "Photos coming soon" panel instead of a stock image of someone else's house.
+   */
+  image?: string;
   /** Additional photos for the detail page. */
   gallery: string[];
+  /**
+   * Required advertising disclosure shown on the listing page — e.g. when the
+   * agent owns the property. Massachusetts requires a licensee to disclose
+   * their license status when advertising property they own.
+   */
+  disclosure?: string;
   /** Shown on the home page. */
   featured?: boolean;
   agentId: string;

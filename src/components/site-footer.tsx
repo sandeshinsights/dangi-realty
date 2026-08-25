@@ -4,6 +4,7 @@ import {
   BROKERAGE_NAME,
   BROKERAGE_URL,
   FAIR_HOUSING_NOTICE,
+  SERVICE_AREA,
   SITE_NAME,
   SITE_TAGLINE,
 } from "@/lib/site";
@@ -37,8 +38,7 @@ export function SiteFooter() {
             {agent.designation ?? agent.title} · {SITE_TAGLINE}
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            Helping buyers, sellers, and investors across Everett, Malden, and
-            the Greater Boston area.
+            Helping buyers, sellers, and investors in {SERVICE_AREA}.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export function SiteFooter() {
                 {agent.email}
               </a>
             </li>
-            <li className="text-white/70">Everett &amp; Malden, Massachusetts</li>
+            <li className="text-white/70">Everett, Malden &amp; Revere, Massachusetts</li>
             <li>
               <Link href="/contact" className="font-medium text-brass hover:text-brass-tint">
                 Schedule a consultation →

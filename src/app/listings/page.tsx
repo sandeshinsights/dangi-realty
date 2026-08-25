@@ -7,7 +7,7 @@ import { listings } from "@/data/listings";
 export const metadata: Metadata = {
   title: "My Listings",
   description:
-    "Homes for sale and for rent represented by Kailas Dangi across Everett, Malden, and Greater Boston, plus recently sold properties.",
+    "Homes for sale and for rent represented by Kailas Dangi across Everett, Malden, Revere, and Massachusetts, plus recently sold properties.",
 };
 
 export default function ListingsPage() {

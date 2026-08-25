@@ -47,11 +47,15 @@ const structuredData = {
   telephone: primaryAgent.phone,
   email: primaryAgent.email,
   worksFor: { "@type": "Organization", name: BROKERAGE_NAME },
-  areaServed: primaryAgent.areasServed.map((name) => ({
-    "@type": "City",
-    name,
-    addressRegion: "MA",
-  })),
+  // Home cities plus the whole state — he takes clients anywhere in MA.
+  areaServed: [
+    ...primaryAgent.areasServed.map((name) => ({
+      "@type": "City",
+      name,
+      addressRegion: "MA",
+    })),
+    { "@type": "State", name: "Massachusetts" },
+  ],
   knowsLanguage: primaryAgent.languages,
 };
 

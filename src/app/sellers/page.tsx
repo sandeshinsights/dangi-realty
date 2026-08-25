@@ -6,7 +6,7 @@ import { primaryAgent } from "@/data/agents";
 export const metadata: Metadata = {
   title: "For Sellers",
   description:
-    "Find out what your home is worth with a free comparative market analysis from Kailas Dangi, serving Everett, Malden, and Greater Boston.",
+    "Find out what your home is worth with a free comparative market analysis from Kailas Dangi, serving Everett, Malden, Revere, and all of Massachusetts.",
 };
 
 const steps = [

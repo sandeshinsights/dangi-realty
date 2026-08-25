@@ -9,7 +9,7 @@ import { listings } from "@/data/listings";
 export const metadata: Metadata = {
   title: "Search Homes",
   description:
-    "Search homes for sale and for rent across Everett, Malden, Medford, and Greater Boston by city, property type, beds, and price.",
+    "Search homes for sale and for rent across Everett, Malden, Revere, and Massachusetts by city, property type, beds, and price.",
 };
 
 export default function SearchPage() {

@@ -31,18 +31,6 @@ export const communities: Community[] = [
     ],
   },
   {
-    slug: "medford",
-    name: "Medford",
-    description:
-      "Medford spans a lot of ground and a lot of price points, from the condos and rentals near Wellington to the classic single-family neighborhoods further north. Tufts University anchors one side of the city and keeps the rental market active.",
-    highlights: [
-      "Orange Line and Green Line Extension service",
-      "Strong rental demand near Tufts",
-      "Wide range of housing from condos to large singles",
-      "Mystic River parkland and trails",
-    ],
-  },
-  {
     slug: "revere",
     name: "Revere",
     description:
@@ -52,6 +40,18 @@ export const communities: Community[] = [
       "New construction and condo inventory",
       "Quick access to Logan Airport",
       "Established single-family neighborhoods inland",
+    ],
+  },
+  {
+    slug: "medford",
+    name: "Medford",
+    description:
+      "Medford spans a lot of ground and a lot of price points, from the condos and rentals near Wellington to the classic single-family neighborhoods further north. Tufts University anchors one side of the city and keeps the rental market active.",
+    highlights: [
+      "Orange Line and Green Line Extension service",
+      "Strong rental demand near Tufts",
+      "Wide range of housing from condos to large singles",
+      "Mystic River parkland and trails",
     ],
   },
   {

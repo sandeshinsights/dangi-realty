@@ -4,12 +4,12 @@ import { AgentPortrait } from "@/components/agent-portrait";
 import { PageHeader } from "@/components/section-heading";
 import { primaryAgent } from "@/data/agents";
 import { communities } from "@/data/communities";
-import { BROKERAGE_NAME, BROKERAGE_URL } from "@/lib/site";
+import { BROKERAGE_NAME, BROKERAGE_URL, SERVICE_AREA } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Me",
   description:
-    "Meet Kailas Dangi — a Massachusetts real estate agent serving Everett, Malden, and the Greater Boston area.",
+    "Meet Kailas Dangi — a Massachusetts real estate professional serving Everett, Malden, Revere, and clients across Massachusetts.",
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
         <PageHeader
           eyebrow="About me"
           title={agent.name}
-          intro={`${agent.designation ?? agent.title} serving Everett, Malden, and the Greater Boston area.`}
+          intro={`${agent.designation ?? agent.title} serving ${SERVICE_AREA}.`}
         />
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[320px_1fr]">
@@ -101,9 +101,10 @@ export default function AboutPage() {
               Where I work
             </h2>
             <p className="mt-2 text-ink-soft">
-              I focus on the communities I know best — the ones where I can tell
-              you which streets flood, which blocks are quiet, and what a fair
-              price actually looks like.
+              Everett, Malden, and Revere are the communities I know best — the
+              ones where I can tell you which streets flood, which blocks are
+              quiet, and what a fair price actually looks like. I work with
+              clients across the rest of Massachusetts too.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {agent.areasServed.map((area) => (

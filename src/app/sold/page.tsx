@@ -8,7 +8,7 @@ import { soldListings } from "@/data/listings";
 export const metadata: Metadata = {
   title: "Sold Properties",
   description:
-    "Recently sold homes across Everett, Malden, and Greater Boston, represented by Kailas Dangi.",
+    "Recently sold homes across Everett, Malden, Revere, and Massachusetts, represented by Kailas Dangi.",
 };
 
 export default function SoldPage() {
@@ -19,7 +19,7 @@ export default function SoldPage() {
       <PageHeader
         eyebrow="Track record"
         title="Sold properties"
-        intro="Recent transactions across Everett, Malden, and the surrounding communities. Every one of these started with a conversation like the one we could have this week."
+        intro="Recent transactions across Everett, Malden, Revere, and the surrounding communities. Every one of these started with a conversation like the one we could have this week."
       />
 
       {soldListings.length > 0 ? (

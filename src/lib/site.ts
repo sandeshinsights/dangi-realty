@@ -17,7 +17,13 @@ export const SITE_HEADLINE =
   "Your trusted guide to buying & selling real estate.";
 
 export const SITE_DESCRIPTION =
-  "Kailas Dangi is a Massachusetts real estate agent helping buyers, sellers, and investors across Everett, Malden, and the Greater Boston area.";
+  "Kailas Dangi is a Massachusetts real estate professional helping buyers, sellers, and investors in Everett, Malden, Revere, and across Massachusetts.";
+
+/** How the service area is phrased site-wide. Home base first, then statewide. */
+export const SERVICE_AREA = "Everett, Malden, Revere, and across Massachusetts";
+
+/** Compact form for tight spots (footer contact line, credibility strip). */
+export const SERVICE_AREA_SHORT = "Everett · Malden · Revere · all of Massachusetts";
 
 /** Shown in the footer. Massachusetts requires brokerage attribution on ads. */
 export const FAIR_HOUSING_NOTICE =

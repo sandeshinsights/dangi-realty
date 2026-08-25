@@ -8,6 +8,7 @@ import type { Listing } from "@/lib/types";
 
 const tabs = [
   { key: "current", label: "Current" },
+  { key: "coming-soon", label: "Coming Soon" },
   { key: "for-sale", label: "For Sale" },
   { key: "for-rent", label: "For Rent" },
   { key: "sold", label: "Sold" },
@@ -78,16 +79,23 @@ export function ListingsExplorer({
         result = result.filter((l) => l.propertyType === propertyType);
       }
       if (minBeds !== "any") result = result.filter((l) => l.beds >= Number(minBeds));
-      if (maxPrice !== "any") result = result.filter((l) => l.price <= Number(maxPrice));
+      // A listing with no price yet can't be shown to satisfy a ceiling, so a
+      // max-price filter excludes it rather than implying it fits.
+      if (maxPrice !== "any") {
+        result = result.filter(
+          (l) => l.price !== undefined && l.price <= Number(maxPrice)
+        );
+      }
 
       result = [...result].sort((a, b) => {
         switch (sort) {
           case "price-asc":
-            return a.price - b.price;
+            // Unpriced listings sort last either way.
+            return (a.price ?? Infinity) - (b.price ?? Infinity);
           case "price-desc":
-            return b.price - a.price;
+            return (b.price ?? -Infinity) - (a.price ?? -Infinity);
           case "sqft-desc":
-            return b.sqft - a.sqft;
+            return (b.sqft ?? 0) - (a.sqft ?? 0);
           default:
             return (b.soldDate ?? "").localeCompare(a.soldDate ?? "");
         }

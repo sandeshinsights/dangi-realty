@@ -8,7 +8,7 @@ import { listings } from "@/data/listings";
 export const metadata: Metadata = {
   title: "Communities",
   description:
-    "Everett, Malden, Medford, Revere, Chelsea, and Melrose — the Massachusetts communities Kailas Dangi knows best.",
+    "Everett, Malden, Revere, Medford, Chelsea, and Melrose — the Massachusetts communities Kailas Dangi knows best.",
 };
 
 export default function CommunitiesPage() {

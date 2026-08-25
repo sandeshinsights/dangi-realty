@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Placeholder listing photos are hot-linked from Unsplash for v1.
-    // When real listing photos arrive, move them to /public and drop this.
+    // Only the home-page hero background still comes from Unsplash; listing
+    // photos no longer do. Drop this once that hero image moves to /public.
     remotePatterns: [
       {
         protocol: "https",

@@ -7,7 +7,7 @@ import { testimonials } from "@/data/testimonials";
 export const metadata: Metadata = {
   title: "Testimonials",
   description:
-    "What clients say about working with Kailas Dangi across Everett, Malden, and Greater Boston.",
+    "What clients say about working with Kailas Dangi across Everett, Malden, Revere, and Massachusetts.",
 };
 
 export default function TestimonialsPage() {

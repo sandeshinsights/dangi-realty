@@ -7,7 +7,7 @@ import { primaryAgent } from "@/data/agents";
 export const metadata: Metadata = {
   title: "For Buyers",
   description:
-    "A step-by-step guide to buying a home in Everett, Malden, and Greater Boston — and a free buyer consultation with Kailas Dangi.",
+    "A step-by-step guide to buying a home in Everett, Malden, Revere, and anywhere in Massachusetts — and a free buyer consultation with Kailas Dangi.",
 };
 
 const steps = [

@@ -8,7 +8,7 @@ import { primaryAgent } from "@/data/agents";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Call, email, or request a consultation with Kailas Dangi about buying, selling, or renting in Everett, Malden, and Greater Boston.",
+    "Call, email, or request a consultation with Kailas Dangi about buying, selling, or renting in Everett, Malden, Revere, and across Massachusetts.",
 };
 
 export default function ContactPage() {
@@ -77,10 +77,10 @@ export default function ContactPage() {
 
           <div className="rounded-2xl bg-brass-tint p-6">
             <p className="font-display text-lg font-semibold text-brass-deep">
-              Serving Greater Boston
+              Serving all of Massachusetts
             </p>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              {agent.areasServed.join(" · ")}
+              {agent.areasServed.join(" · ")} · and anywhere else in the state
             </p>
             {agent.languages && (
               <p className="mt-4 text-sm text-ink-soft">
