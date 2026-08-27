@@ -225,46 +225,28 @@ export const listings: Listing[] = [
     gallery: [],
     agentId: "kailas-jang-dangi",
   },
-  // ⚠️ NEEDS RENT AND BED COUNT — 63 Prichard Ave, Unit 2
+  // 63 Prichard Ave, Unit 2 — Somerville rental.
   //
-  // Added 2026-08-26. Kailas confirmed the rental is UNIT 2 (the vacant one);
-  // the Zillow link he sent was the whole building, which is separately listed
-  // for sale at ~$1,169,000 (MLS 73539991, 23 Jun 2026).
+  // Added 2026-08-26; rent, bed count, and photos supplied by Kailas
+  // 2026-08-27. He confirmed $4,000/mo and four bedrooms, which resolves the
+  // two figures that were withheld before: the $1,350/mo quoted by several
+  // portals was for a furnished room, not this unit, and the "1 bed" those
+  // same portals listed was wrong.
   //
-  // TWO NUMBERS BELOW ARE NOT TRUSTWORTHY YET. Public sources contradict each
-  // other about this unit, so I took the conservative reading of both:
+  // The rental is UNIT 2 (the vacant one). The Zillow link he originally sent
+  // was the whole building, which is separately listed for sale at ~$1,169,000
+  // (MLS 73539991, 23 Jun 2026) — do not mix the two.
   //
-  //   beds 1 — Redfin, PadMapper, Rent.com, and ApartmentGuide all say Unit 2
-  //     is 1 bed / 1 bath. The June 2026 sale listing instead calls it
-  //     "expanded into a generous 4-bedroom residence" — but that same listing
-  //     warns the bonus rooms "are not represented as legal bedrooms" and that
-  //     the property is legally a four-bedroom home in total. Advertising
-  //     non-conforming rooms as bedrooms is a real liability in Massachusetts,
-  //     so this stays at the low, defensible number until Kailas confirms how
-  //     many LEGAL bedrooms Unit 2 has.
+  // Photos in /public/prichard are his, shot for this unit. The description
+  // and features below are written from them plus his confirmed numbers:
+  // eat-in kitchen with a gas range and dishwasher, in-unit washer and dryer
+  // off the kitchen, hardwood in the bedrooms, steam radiators, and a covered
+  // front porch. Nothing here is inferred from the sale listing.
   //
-  //   price — UNSET on purpose, so the card reads "Price upon request". Four
-  //     portals agree on $1,350/mo, but that listing describes a furnished
-  //     unit with all utilities, cable, and monthly house cleaning included,
-  //     and puts the property "15-minute walk to Lechmere T Station" — Lechmere
-  //     is in East Cambridge, miles from Powder House. The geography is wrong,
-  //     which suggests that listing is boilerplate for a furnished room rather
-  //     than this apartment. Do not publish $1,350 without hearing it from him.
-  //
-  // Verified and safe to state: the building is a two-family in Powder House,
-  // between Davis and Ball Squares, with a private driveway and two off-street
-  // spaces, converted from oil to natural gas with high-efficiency furnaces and
-  // gas-fired steam heat. Ball Square station on the Green Line Extension is
-  // close by and Davis Square on the Red Line is under a mile.
-  //
-  // The description below deliberately stops at the building and the location.
-  // I have nothing reliable about Unit 2's interior — no photos, and the two
-  // sources disagree about its layout — so it claims nothing about the rooms.
-  //
-  // sqft unset: the 2,354 sq ft figure on record covers BOTH units.
+  // sqft still unset: the 2,354 sq ft figure on record covers BOTH units.
   {
     slug: "apartment-prichard-ave-somerville",
-    title: "Apartment Between Davis and Ball Squares",
+    title: "Four-Bedroom Between Davis and Ball Squares",
     status: "for-rent",
     address: {
       street: "63 Prichard Avenue, Unit 2",
@@ -272,21 +254,35 @@ export const listings: Listing[] = [
       state: "MA",
       zip: "02144",
     },
-    beds: 1,
+    price: 4000,
+    beds: 4,
     baths: 1,
     propertyType: "Apartment",
     description:
-      "An apartment in a two-family house in Somerville's Powder House neighborhood, sitting between Davis Square and Ball Square. Ball Square station on the Green Line Extension is a short walk and Davis Square on the Red Line is under a mile, which puts both branches of the subway within reach without a car. The house has a private driveway with two off-street parking spaces, and its heating was converted from oil to natural gas with high-efficiency furnaces and gas-fired steam heat. Davis and Ball Squares cover groceries, coffee, and errands between them, and the Somerville Community Path runs nearby. Call or email me for the current terms and to arrange a showing.",
+      "A four-bedroom apartment in a two-family house in Somerville's Powder House neighborhood, sitting between Davis Square and Ball Square. The eat-in kitchen runs along one wall with a stainless gas range, a dishwasher, and a full-size refrigerator, and there is room at the window end for a table and chairs. The washer and dryer are in the unit, tucked into that same kitchen space rather than shared in a basement. Bedrooms have hardwood floors and tall windows, and the whole apartment is heated by gas-fired steam radiators from a high-efficiency furnace. A covered front porch runs the width of the house, and the driveway holds two off-street cars. Ball Square station on the Green Line Extension is a short walk and Davis Square on the Red Line is under a mile, which puts both branches of the subway within reach without a car. Davis and Ball Squares cover groceries, coffee, and errands between them, and the Somerville Community Path runs nearby. Call or email me to arrange a showing.",
     features: [
-      "Apartment in a two-family house",
+      "Four bedrooms and a full bath",
+      "Eat-in kitchen with a gas range, dishwasher, and full-size refrigerator",
+      "Washer and dryer in the unit",
+      "Hardwood floors in the bedrooms",
+      "Covered front porch across the front of the house",
+      "Private driveway with two off-street parking spaces",
+      "Gas-fired steam heat from a high-efficiency furnace",
       "Powder House neighborhood, between Davis and Ball Squares",
       "Short walk to Ball Square station on the Green Line Extension",
       "Under a mile to Davis Square station on the Red Line",
-      "Private driveway with two off-street parking spaces",
-      "Gas-fired steam heat from a high-efficiency furnace",
       "Near the Somerville Community Path",
     ],
-    gallery: [],
+    image: "/prichard/exterior.webp",
+    gallery: [
+      "/prichard/kitchen.webp",
+      "/prichard/kitchen-2.webp",
+      "/prichard/kitchen-laundry.webp",
+      "/prichard/dining-laundry.webp",
+      "/prichard/bedroom.webp",
+      "/prichard/front-porch.webp",
+      "/prichard/exterior-street.webp",
+    ],
     agentId: "kailas-jang-dangi",
   },
 ];
