@@ -66,36 +66,47 @@ export const listings: Listing[] = [
       "Two-family house on a residential Arlington street",
       "Near McClennen Park, the Minuteman Bikeway, and the Route 77 bus to the Red Line",
     ],
-    image: "/listing1/living-room.jpg",
+    // Exterior leads the card; interiors follow. Set the order here rather
+    // than by renaming or swapping files in /public — the filenames should
+    // keep describing what is actually in them.
+    image: "/listing1/exterior.jpg",
     gallery: [
+      "/listing1/living-room.jpg",
       "/listing1/kitchen.jpg",
       "/listing1/bedroom-balcony.jpg",
       "/listing1/bedroom-2.jpg",
       "/listing1/bathroom.jpg",
-      "/listing1/exterior.jpg",
     ],
     featured: true,
     agentId: "kailas-jang-dangi",
   },
   // ⚠️ NEEDS KAILAS'S CONFIRMATION — 97 Arcadia St, Unit 2
   //
-  // PHOTOS REMOVED 2026-08-26. The five interior photos that used to sit here
-  // are of 129 Madison Ave, Unit 2 (above), not of this unit — Kailas caught
-  // the mix-up. Everything else is left exactly as he asked.
+  // PHOTOS REPLACED 2026-08-28. The wrong photos (129 Madison Ave, Unit 2)
+  // were pulled on 2026-08-26; Kailas has now supplied seven photos of THIS
+  // unit, in /public/revere. Title, description, and features were rewritten
+  // from them on 2026-08-28 and no longer carry the Madison copy.
   //
-  // ⚠️ Read that alongside the description and features below: they were
-  // originally written FROM those same photos (the wide plank flooring, the
-  // floor-to-ceiling pantry, the balcony, the new vanity). If the photos were
-  // not of this unit, those details are not confirmed for this unit either,
-  // and two listings now describe the same rooms. Kailas asked to keep the
-  // copy as-is for now; it should be rewritten from photos of the real unit,
-  // or trimmed back to what he can confirm, before this goes live.
+  // What the photos actually show: a living room with a slider onto a private
+  // wood deck, two bedrooms, a full bath with a tub-shower, hardwood floors
+  // throughout (including the bath), baseboard hot-water heat, and the
+  // exterior with its own back stairs up to the deck.
+  //
+  // Deliberately NOT claimed, because nothing supports it any more:
+  //   the kitchen — no photo was supplied, so the copy says nothing about it.
+  //     Send a kitchen photo and I will add it.
+  //   "wide plank flooring", "floor-to-ceiling pantry", "eat-in kitchen",
+  //     "new vanity", "balcony overlooking the trees" — all Madison details.
+  //     The floors here are strip hardwood, the outdoor space is a deck off
+  //     the living room, and the vanity is the original.
+  //   any statement about condition or renovation — the floors look newly
+  //     finished, but that is not confirmed, so the copy just says hardwood.
   //
   // Rent, address, and unit are owner-supplied. sqft is deliberately unset
   // because no floor area was supplied.
   {
     slug: "two-bedroom-arcadia-street-revere",
-    title: "Two-Bedroom with a Large Eat-In Kitchen and Balcony",
+    title: "Two-Bedroom with Hardwood Floors and a Private Deck",
     status: "for-rent",
     address: {
       street: "97 Arcadia Street, Unit 2",
@@ -108,20 +119,27 @@ export const listings: Listing[] = [
     baths: 1,
     propertyType: "Apartment",
     description:
-      "A bright two-bedroom in Revere's Oak Island neighborhood, freshly painted and finished with wide plank flooring through the living room and both bedrooms. The eat-in kitchen has the space to actually eat in it — a full wall of cabinets plus a floor-to-ceiling pantry, a window over the sink, tile flooring underfoot, a full-size range and refrigerator, and enough open floor for a proper dining table rather than a squeezed-in two-top. A back door off the kitchen leads straight outside. The main bedroom opens through a slider onto its own balcony overlooking the trees, and the full bath has been updated with a new vanity and a tub-shower. Wonderland station on the Blue Line is about 1.2 miles away, putting downtown Boston within a straightforward ride, and Route 1A, Logan Airport, Revere Beach, and the Market Basket and Wonderland Marketplace shopping are all a short drive. Oak Island and Gibson parks are nearby for playgrounds, basketball, and ball fields.",
+      "A two-bedroom in Revere's Oak Island neighborhood with hardwood floors running through the living room, both bedrooms, and the bath. The living room opens through a sliding glass door onto a private wood deck at the back of the house, with its own stairs down to the yard, so the outdoor space belongs to the unit rather than being shared at the front door. Both bedrooms take daylight from their own windows, one of them a double, and look out over the neighboring rooftops. The full bath has a tub-shower and a vanity, and the unit is heated by baseboard hot water. Wonderland station on the Blue Line is about 1.2 miles away, putting downtown Boston within a straightforward ride, and Route 1A, Logan Airport, Revere Beach, and the Market Basket and Wonderland Marketplace shopping are all a short drive. Oak Island and Gibson parks are nearby for playgrounds, basketball, and ball fields. Call or email me to arrange a showing.",
     features: [
       "Two bedrooms and a full bath",
-      "Large eat-in kitchen with room for a full dining table",
-      "Full wall of cabinets plus a floor-to-ceiling pantry",
-      "Tile kitchen flooring, window over the sink, and a back door outside",
-      "Full-size range and refrigerator",
-      "Private balcony off the main bedroom",
-      "Wide plank flooring throughout the living space",
-      "Updated bath with new vanity and tub-shower",
+      "Hardwood floors through the living room, both bedrooms, and the bath",
+      "Sliding glass door from the living room to a private wood deck",
+      "Private back stairs from the deck down to the yard",
+      "Full bath with a tub-shower",
+      "Baseboard hot-water heat",
+      "Two-family house on a residential Revere street",
       "About 1.2 miles to Wonderland station on the Blue Line",
       "Close to Revere Beach, Route 1A, and Logan Airport",
     ],
-    gallery: [],
+    image: "/revere/exterior.jpg",
+    gallery: [
+      "/revere/living-room.jpg",
+      "/revere/bedroom.jpg",
+      "/revere/bedroom-2.jpg",
+      "/revere/bathroom.jpg",
+      "/revere/deck.jpg",
+      "/revere/back-stairs.jpg",
+    ],
     disclosure:
       "I own this property and am a licensed Massachusetts real estate professional.",
     featured: true,
@@ -149,9 +167,16 @@ export const listings: Listing[] = [
   // member and the unit carries an HOA. Widen the union if he wants it to read
   // "Townhouse" on the card.
   //
-  // No photos — the Redfin images belong to Redfin and are not ours to
-  // hot-link. The detail page shows its "Photos coming soon" panel until he
-  // sends his own.
+  // PHOTO ADDED 2026-08-28. Kailas supplied one image for this unit and it
+  // now lives at /public/sold_revere — served from our own domain, not
+  // hot-linked. ⚠️ The original filename (73429449_0.jpg) is the MLS number,
+  // so this is a listing-sheet photo: fine to use if he was the listing agent
+  // or has the photographer's permission, worth a check if he was not.
+  //
+  // Only ONE photo came through, and it is the living room — there is no
+  // exterior shot, so the card leads with an interior against the house rule
+  // of leading with the exterior. Send an exterior and it becomes `image`,
+  // with this one moving into `gallery`.
   {
     slug: "townhouse-revere-street-revere",
     title: "New-Construction Townhouse on Revere Street",
@@ -180,6 +205,7 @@ export const listings: Listing[] = [
       "One-car garage and a private backyard",
       "Deck off the main floor",
     ],
+    image: "/sold_revere/living-room.jpg",
     gallery: [],
     agentId: "kailas-jang-dangi",
   },
@@ -193,15 +219,25 @@ export const listings: Listing[] = [
   // closing on his track-record page would be a fabricated sale statistic, so
   // both fields stay empty until he confirms his own numbers.
   //
-  // Verified from public record: single-family Cape, built 1961, 4 bed, 1 bath.
+  // Verified from public record: single-family, built 1961, 4 bed, 1 bath.
   //
   // sqft 1289 comes from the 2023 listing sheet; the 2019 sheet said 1,110 for
   // the same house. Worth one look at which is right before launch.
   //
-  // No photos — same reason as the Revere townhouse above.
+  // PHOTOS ADDED 2026-08-28, supplied by Kailas, now in
+  // /public/sold_148_Princeton and served from our own domain. ⚠️ The original
+  // filenames are portal CDN names, so these are listing-sheet photos: fine if
+  // he was the agent on the sale or has the photographer's permission, worth a
+  // check if he was not.
+  //
+  // ⚠️ "Cape" was dropped from the title and copy on 2026-08-28. Public record
+  // calls it a Cape, but the exterior photo shows a split-entry with the
+  // garage under and a brick lower level, which is not what a buyer pictures
+  // from "Cape". The copy now describes the house from the photos and leaves
+  // the style label off; put it back if the listing sheet really says Cape.
   {
     slug: "cape-princeton-ave-waltham",
-    title: "Four-Bedroom Cape on Princeton Avenue",
+    title: "Four-Bedroom Single-Family on Princeton Avenue",
     status: "sold",
     address: {
       street: "148 Princeton Avenue",
@@ -215,14 +251,29 @@ export const listings: Listing[] = [
     propertyType: "Single Family",
     yearBuilt: 1961,
     description:
-      "A four-bedroom Cape in Waltham, built in 1961 and set on a residential street on the city's west side. Waltham draws steady interest from buyers who want a single-family house with a yard while staying inside the Route 128 employment belt, with the commuter rail into North Station and Moody Street's restaurants and shops close at hand.",
+      "A four-bedroom single-family in Waltham, built in 1961 and set into a hillside lot on the city's west side, with an attached garage under the main floor and stone retaining walls terracing the front and back. Inside, hardwood floors run through the living room and bedrooms, the kitchen has granite counters, a gas range, and a dishwasher, and the eat-in area beside it takes windows on two sides and a back door out to the yard. The full bath is tiled floor to ceiling. Waltham draws steady interest from buyers who want a single-family house with a yard while staying inside the Route 128 employment belt, with the commuter rail into North Station and Moody Street's restaurants and shops close at hand.",
     features: [
       "Four bedrooms and one bath",
-      "Cape-style single-family, built 1961",
+      "Single-family, built 1961",
+      "Attached garage under the main floor",
+      "Hardwood floors through the living room and bedrooms",
+      "Kitchen with granite counters, gas range, and dishwasher",
+      "Eat-in area off the kitchen with a back door to the yard",
+      "Tiled full bath",
+      "Terraced hillside lot with stone retaining walls",
       "Residential street in west Waltham",
       "Near Route 128 and the commuter rail into North Station",
     ],
-    gallery: [],
+    image: "/sold_148_Princeton/exterior.webp",
+    gallery: [
+      "/sold_148_Princeton/living-room.webp",
+      "/sold_148_Princeton/living-room-2.webp",
+      "/sold_148_Princeton/kitchen.webp",
+      "/sold_148_Princeton/kitchen-dining.webp",
+      "/sold_148_Princeton/bedroom.webp",
+      "/sold_148_Princeton/bathroom.webp",
+      "/sold_148_Princeton/backyard.webp",
+    ],
     agentId: "kailas-jang-dangi",
   },
   // 63 Prichard Ave, Unit 2 — Somerville rental.

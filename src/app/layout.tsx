@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { primaryAgent } from "@/data/agents";
 import {
   BROKERAGE_NAME,
+  BROKERAGE_STATE,
+  BROKERAGE_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
@@ -46,7 +48,12 @@ const structuredData = {
   url: SITE_URL,
   telephone: primaryAgent.phone,
   email: primaryAgent.email,
-  worksFor: { "@type": "Organization", name: BROKERAGE_NAME },
+  worksFor: {
+    "@type": "Organization",
+    name: BROKERAGE_NAME,
+    url: BROKERAGE_URL,
+    address: { "@type": "PostalAddress", addressRegion: BROKERAGE_STATE },
+  },
   // Home cities plus the whole state — he takes clients anywhere in MA.
   areaServed: [
     ...primaryAgent.areasServed.map((name) => ({

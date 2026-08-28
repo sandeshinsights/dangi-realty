@@ -7,9 +7,17 @@ export const SITE_URL = "https://www.dangirealtygroup.com";
  */
 export const SITE_NAME = "Kailas Dangi";
 
-export const BROKERAGE_NAME = "Dangi Realty";
+/**
+ * Brokerage of record, owner-supplied 2026-08-28. Full legal name — it appears
+ * verbatim in the footer attribution, on listing detail pages, and in the
+ * RealEstateAgent JSON-LD.
+ */
+export const BROKERAGE_NAME = "Dangi Realty Group, LLC";
 
-export const BROKERAGE_URL = "https://www.dangirealtygroup.com/";
+/** Where the brokerage operates. Used in the JSON-LD organization record. */
+export const BROKERAGE_STATE = "Massachusetts";
+
+export const BROKERAGE_URL = "https://dangirealtygroup.com";
 
 export const SITE_TAGLINE = "Massachusetts Real Estate";
 
