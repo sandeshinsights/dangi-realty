@@ -24,7 +24,8 @@ export interface Listing {
    */
   price?: number;
   beds: number;
-  baths: number;
+  /** Leave undefined when it isn't confirmed — the UI omits it. */
+  baths?: number;
   /** Living area. Leave undefined when it isn't known — the UI omits it. */
   sqft?: number;
   propertyType: PropertyType;

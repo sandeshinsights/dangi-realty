@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AgentContactCard } from "@/components/agent-contact-card";
 import { getAgent } from "@/data/agents";
-import { getListing, listings } from "@/data/listings";
+import { ListingCard } from "@/components/listing-card";
+import { ListingGallery } from "@/components/listing-gallery";
+import { getListing, getOtherUnits, listings } from "@/data/listings";
 import {
   formatPrice,
   formatSoldDate,
@@ -38,6 +39,7 @@ export default async function ListingDetailPage({
   if (!listing) notFound();
 
   const agent = getAgent(listing.agentId);
+  const otherUnits = getOtherUnits(listing);
   const comingSoon = listing.status === "coming-soon";
   const sold = listing.status === "sold";
   const photos = [listing.image, ...listing.gallery].filter(
@@ -46,11 +48,15 @@ export default async function ListingDetailPage({
 
   const facts: [string, string][] = [
     ["Bedrooms", String(listing.beds)],
-    ["Bathrooms", String(listing.baths)],
     ["Property type", listing.propertyType],
   ];
+  if (listing.baths !== undefined)
+    facts.splice(1, 0, ["Bathrooms", String(listing.baths)]);
   if (listing.sqft) {
-    facts.splice(2, 0, ["Living area", `${listing.sqft.toLocaleString()} sq ft`]);
+    facts.splice(facts.length - 1, 0, [
+      "Living area",
+      `${listing.sqft.toLocaleString()} sq ft`,
+    ]);
   }
   if (listing.yearBuilt) facts.push(["Year built", String(listing.yearBuilt)]);
   if (sold && listing.soldDate)
@@ -67,40 +73,7 @@ export default async function ListingDetailPage({
 
       {/* Photos — a listing with none yet says so instead of borrowing a stock image */}
       {photos.length > 0 ? (
-        <div className="mt-6 grid gap-3 md:grid-cols-3">
-          <div
-            className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-line md:aspect-auto md:min-h-[420px] ${
-              photos.length > 1 ? "md:col-span-2" : "md:col-span-3"
-            }`}
-          >
-            <Image
-              src={photos[0]}
-              alt={listing.title}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 66vw"
-              className="object-cover"
-            />
-          </div>
-          {photos.length > 1 && (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
-              {photos.slice(1, 3).map((src, i) => (
-                <div
-                  key={src}
-                  className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-line"
-                >
-                  <Image
-                    src={src}
-                    alt={`${listing.title} — photo ${i + 2}`}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <ListingGallery photos={photos} title={listing.title} />
       ) : (
         <div className="mt-6 flex min-h-[240px] items-center justify-center rounded-2xl border border-dashed border-line bg-surface px-6 py-16 text-center sm:min-h-[320px]">
           <div>
@@ -112,26 +85,6 @@ export default async function ListingDetailPage({
               is published? Get in touch and I&apos;ll walk you through it.
             </p>
           </div>
-        </div>
-      )}
-
-      {/* Anything beyond the hero and its two thumbnails */}
-      {photos.length > 3 && (
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {photos.slice(3).map((src, i) => (
-            <div
-              key={src}
-              className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-line"
-            >
-              <Image
-                src={src}
-                alt={`${listing.title} — photo ${i + 4}`}
-                fill
-                sizes="(max-width: 640px) 50vw, 25vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
         </div>
       )}
 
@@ -209,6 +162,19 @@ export default async function ListingDetailPage({
               </li>
             ))}
           </ul>
+
+          {otherUnits.length > 0 && (
+            <>
+              <h2 className="mt-10 font-display text-2xl font-semibold">
+                Also available in this building
+              </h2>
+              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                {otherUnits.map((unit) => (
+                  <ListingCard key={unit.slug} listing={unit} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">

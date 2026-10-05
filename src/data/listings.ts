@@ -276,28 +276,47 @@ export const listings: Listing[] = [
     ],
     agentId: "kailas-jang-dangi",
   },
-  // 63 Prichard Ave, Unit 2 — Somerville rental.
+  // ── 63 Prichard Ave, Somerville — two-family, both units for rent ──────────
   //
-  // Added 2026-08-26; rent, bed count, and photos supplied by Kailas
-  // 2026-08-27. He confirmed $4,000/mo and four bedrooms, which resolves the
-  // two figures that were withheld before: the $1,350/mo quoted by several
-  // portals was for a furnished room, not this unit, and the "1 bed" those
-  // same portals listed was wrong.
+  // Owner-supplied 2026-10-05 and authoritative: Unit 1 is downstairs, 3 bed,
+  // $3,300/mo; Unit 2 is upstairs, 4 bed, $3,500/mo; each unit has its own
+  // laundry. Each unit is its own listing so price and bedroom filters work;
+  // the detail page cross-links them ("Also available in this building").
   //
-  // The rental is UNIT 2 (the vacant one). The Zillow link he originally sent
-  // was the whole building, which is separately listed for sale at ~$1,169,000
-  // (MLS 73539991, 23 Jun 2026) — do not mix the two.
+  // PHOTOS REORGANIZED 2026-10-05. The interior photos that used to sit on
+  // the Unit 2 listing were actually UNIT 1 (white kitchen with the washer and
+  // dryer, refinished hardwood) — the copy had been written from them too.
+  // Both units now use the vacant photo set from the current whole-house
+  // rental listing, sorted by unit:
+  //   /public/prichard/unit-1  white kitchen + laundry, hardwood, built-ins
+  //   /public/prichard/unit-2  oak kitchen, tile floor, plank floors, sunroom
+  //   /public/prichard         building shots. No photo appears on both
+  //     listings, so the two cards never look identical: Unit 2 leads with
+  //     exterior-front (square-on, shows the upstairs sunroom windows), Unit 1
+  //     with exterior (angled) plus the ground-floor porch and street view.
+  // How the units were told apart: Unit 1 is the only one with laundry in
+  // the kitchen (the MLS remarks give in-unit laundry to Unit 1); the Unit 2
+  // set includes a stair hall going down and an enclosed sunroom that is the
+  // upper front porch in the exterior shot.
   //
-  // Photos in /public/prichard are his, shot for this unit. The description
-  // and features below are written from them plus his confirmed numbers:
-  // eat-in kitchen with a gas range and dishwasher, in-unit washer and dryer
-  // off the kitchen, hardwood in the bedrooms, steam radiators, and a covered
-  // front porch. Nothing here is inferred from the sale listing.
+  // ⚠️ PHOTO RIGHTS: that photo set comes from MLS PIN #73581343, listed by
+  //   David Valle Lara, RE/MAX Innovative Properties ($6,800/mo for both
+  //   units). MLS PIN images are licensed to the listing broker. Confirm
+  //   Kailas (or the owner) commissioned these or has the listing broker's
+  //   permission, and confirm he may advertise this rental at all — Massachusetts
+  //   requires the listing broker's consent to advertise another broker's
+  //   listing. A different, older photo set on realtor.com carries an "All
+  //   County Select Property Management" watermark and was NOT used.
   //
-  // sqft still unset: the 2,354 sq ft figure on record covers BOTH units.
+  // From that MLS listing, not stated in the copy until Kailas confirms:
+  //   "No pets allowed"; two parking spaces for the BUILDING (not per unit),
+  //   so neither listing promises parking; natural gas heat, efficient
+  //   furnace, updated plumbing (building-wide — gas heat is stated, the rest
+  //   is left out). The 2 baths in the building record = one per unit.
+  //   sqft unset: portals give 1,177 and 1,300 for Unit 1 and they disagree.
   {
     slug: "apartment-prichard-ave-somerville",
-    title: "Four-Bedroom Between Davis and Ball Squares",
+    title: "Upstairs Four-Bedroom with an Enclosed Sunroom",
     status: "for-rent",
     address: {
       street: "63 Prichard Avenue, Unit 2",
@@ -305,32 +324,84 @@ export const listings: Listing[] = [
       state: "MA",
       zip: "02144",
     },
-    price: 4000,
+    price: 3500,
     beds: 4,
     baths: 1,
     propertyType: "Apartment",
     description:
-      "A four-bedroom apartment in a two-family house in Somerville's Powder House neighborhood, sitting between Davis Square and Ball Square. The eat-in kitchen runs along one wall with a stainless gas range, a dishwasher, and a full-size refrigerator, and there is room at the window end for a table and chairs. The washer and dryer are in the unit, tucked into that same kitchen space rather than shared in a basement. Bedrooms have hardwood floors and tall windows, and the whole apartment is heated by gas-fired steam radiators from a high-efficiency furnace. A covered front porch runs the width of the house, and the driveway holds two off-street cars. Ball Square station on the Green Line Extension is a short walk and Davis Square on the Red Line is under a mile, which puts both branches of the subway within reach without a car. Davis and Ball Squares cover groceries, coffee, and errands between them, and the Somerville Community Path runs nearby. Call or email me to arrange a showing.",
+      "The upstairs four-bedroom of a two-family house in Somerville's Powder House neighborhood, between Davis Square and Ball Square. Across the front of the house is an enclosed sunroom, windows on three sides looking out into the street trees, which works as an office, a reading room, or just a bright place to drop your things. The living room has wood-look plank flooring that runs through the bedrooms as well, and most rooms have ceiling fans. The kitchen is long and roomy, with oak cabinets along the full wall, a tile floor, a gas range, a dishwasher, and a window over the sink, opening into an eat-in area with space for a table. The full bath has a tub with a glass shower door and a vanity with a medicine cabinet. Laundry is the unit's own, not shared with downstairs, and the house has natural gas heat. Ball Square station on the Green Line Extension is a short walk and Davis Square on the Red Line is under a mile, so both lines are within reach without a car. Call or email me to arrange a showing.",
     features: [
-      "Four bedrooms and a full bath",
-      "Eat-in kitchen with a gas range, dishwasher, and full-size refrigerator",
-      "Washer and dryer in the unit",
-      "Hardwood floors in the bedrooms",
-      "Covered front porch across the front of the house",
-      "Private driveway with two off-street parking spaces",
-      "Gas-fired steam heat from a high-efficiency furnace",
+      "Four bedrooms and a full bath on the second floor",
+      "Enclosed sunroom across the front of the house",
+      "Wood-look plank flooring and ceiling fans through the living room and bedrooms",
+      "Long kitchen with oak cabinets, tile floor, gas range, and dishwasher",
+      "Eat-in area off the kitchen",
+      "Full bath with a glass-door tub-shower",
+      "Laundry for this unit only, not shared with downstairs",
+      "Natural gas heat",
       "Powder House neighborhood, between Davis and Ball Squares",
       "Short walk to Ball Square station on the Green Line Extension",
       "Under a mile to Davis Square station on the Red Line",
-      "Near the Somerville Community Path",
+    ],
+    image: "/prichard/exterior-front.webp",
+    gallery: [
+      "/prichard/unit-2/sunroom.webp",
+      "/prichard/unit-2/living-room.webp",
+      "/prichard/unit-2/kitchen.webp",
+      "/prichard/unit-2/kitchen-range.webp",
+      "/prichard/unit-2/kitchen-2.webp",
+      "/prichard/unit-2/eat-in-area.webp",
+      "/prichard/unit-2/living-room-2.webp",
+      "/prichard/unit-2/bedroom.webp",
+      "/prichard/unit-2/bedroom-2.webp",
+      "/prichard/unit-2/bedroom-3.webp",
+      "/prichard/unit-2/bedroom-4.webp",
+      "/prichard/unit-2/bathroom.webp",
+      "/prichard/unit-2/sunroom-2.webp",
+    ],
+    agentId: "kailas-jang-dangi",
+  },
+  {
+    slug: "three-bedroom-prichard-ave-somerville",
+    title: "Downstairs Three-Bedroom with In-Unit Laundry",
+    status: "for-rent",
+    address: {
+      street: "63 Prichard Avenue, Unit 1",
+      city: "Somerville",
+      state: "MA",
+      zip: "02144",
+    },
+    price: 3300,
+    beds: 3,
+    baths: 1,
+    propertyType: "Apartment",
+    description:
+      "The first-floor three-bedroom of a two-family house in Somerville's Powder House neighborhood, between Davis Square and Ball Square. Refinished hardwood floors run through the living room and bedrooms, the walls are freshly painted, and the living room keeps its original built-in hutch, glass-front shelves over a bank of drawers, beside a wide triple window. The kitchen has white cabinets, open shelving against a brick-look wall, a stainless gas range, a dishwasher, and a full-size refrigerator, and at the window end sit the unit's own washer and dryer with room left over for a small table. The bath has a pedestal sink and a tub-shower, and the rooms are heated by radiators off natural gas. Out front is a covered porch at the entrance. Ball Square station on the Green Line Extension is a short walk and Davis Square on the Red Line is under a mile, so both lines are within reach without a car. Call or email me to arrange a showing.",
+    features: [
+      "Three bedrooms and a full bath on the first floor",
+      "Washer and dryer in the unit",
+      "Refinished hardwood floors through the living room and bedrooms",
+      "Original built-in hutch in the living room",
+      "Kitchen with a stainless gas range, dishwasher, and full-size refrigerator",
+      "Full bath with a pedestal sink and tub-shower",
+      "Radiator heat, natural gas",
+      "Covered front porch at the entrance",
+      "Powder House neighborhood, between Davis and Ball Squares",
+      "Short walk to Ball Square station on the Green Line Extension",
+      "Under a mile to Davis Square station on the Red Line",
     ],
     image: "/prichard/exterior.webp",
     gallery: [
-      "/prichard/kitchen.webp",
-      "/prichard/kitchen-2.webp",
-      "/prichard/kitchen-laundry.webp",
-      "/prichard/dining-laundry.webp",
-      "/prichard/bedroom.webp",
+      "/prichard/unit-1/living-room.webp",
+      "/prichard/unit-1/kitchen.webp",
+      "/prichard/unit-1/laundry.webp",
+      "/prichard/unit-1/kitchen-2.webp",
+      "/prichard/unit-1/kitchen-refrigerator.webp",
+      "/prichard/unit-1/living-room-2.webp",
+      "/prichard/unit-1/bedroom.webp",
+      "/prichard/unit-1/bedroom-2.webp",
+      "/prichard/unit-1/bedroom-3.webp",
+      "/prichard/unit-1/bathroom.webp",
       "/prichard/front-porch.webp",
       "/prichard/exterior-street.webp",
     ],
@@ -340,6 +411,23 @@ export const listings: Listing[] = [
 
 export function getListing(slug: string): Listing | undefined {
   return listings.find((l) => l.slug === slug);
+}
+
+// "63 Prichard Avenue, Unit 2" and "..., Unit 1" are the same building.
+function buildingKey(l: Listing): string {
+  const street = l.address.street.replace(/,\s*(unit|apt\.?|#).*$/i, "");
+  return `${street}|${l.address.city}|${l.address.zip}`.toLowerCase();
+}
+
+/** Other active units in the same building — each unit stays its own listing. */
+export function getOtherUnits(listing: Listing): Listing[] {
+  const key = buildingKey(listing);
+  return listings.filter(
+    (l) =>
+      l.slug !== listing.slug &&
+      l.status !== "sold" &&
+      buildingKey(l) === key,
+  );
 }
 
 export function getListingsByStatus(status: ListingStatus): Listing[] {
